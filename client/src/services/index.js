@@ -10,7 +10,7 @@ import {
   addSonEvents,
   fetchEmployeeFamilyMembers,
   fetchEmployeeEmergencyContacts,
-  updateEmployeeEventMarriageEvent
+  updateEmployeeEventMarriageEvent,
 } from "./api/employees";
 import { fetchUserProfilePic,fetchEmployeesProfilePics } from "./api/profile";
 import { fetchEvents } from "./api/calendarEvents";

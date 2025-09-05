@@ -22,6 +22,7 @@ export const fetchEmployee = async (employeeId) => {
     console.log("Error fetching employee:", error);
   }
 };
+
 export const fetchEmployeeFamilyMembers = async (employeeId) => {
   try {
     const response = await client.get(`/employee/${employeeId}/family-members`);
@@ -198,4 +199,33 @@ export const updateEmployeeEventMarriageEvent = async (engagementData) => {
   } catch (error) {
     console.error(`Error updating employee's ${engagementData.eventType}: event`, error);
   }
+};
+
+
+
+export const updateEmployeeByEmailAndPassword = async (employeeData) => {
+  try {
+    const response = await client.put("/employees/update-by-email-and-password", employeeData);    
+    if (response.status === 200) {
+      return response.data;
+    }
+  } catch (error) {
+    console.error("Error updating employee by email and password:", error);
+    throw error;
+  }
+};
+
+export const loginEmployeeByEmailAndPassword = async (user, password) => {
+  const token = await user.getIdToken();
+
+  const res = await client.post("/employees/login", {
+    email: user.email,
+    password,
+  }, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
+
+  return res.data;
 };

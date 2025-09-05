@@ -18,6 +18,7 @@ import AdminDashboard from "../../views/pages/MainPages/Dashboards/Admin/AdminDa
 import HrDashboard from "../../views/pages/MainPages/Dashboards/Hr/HrDashboard.jsx";
 import UserSettings from "../../views/pages/Authentication/UserSettings.jsx";
 import AdminWallet from "../../views/pages/Administration/Wallet/AdminWallet.jsx";
+import SendEmail from "../../views/pages/Administration/SendEmailToNewEmployee/SendEmail.jsx";
 import UpComingEvents from "../../views/pages/Employees/Projects/mainUpcomingEvents/UpComingEvents.jsx";
 const AppContainer = () => {
  
@@ -38,11 +39,11 @@ const AppContainer = () => {
       path: "wallet",
       element: <AdminWallet />,
     },
-    // {
-    //   id: 20,
-    //   path: "profile",
-    //   element: <Profile />,
-    // },
+    {
+      id: 20,
+      path: "admin",
+      element: <SendEmail />,
+    },
     {
       id: 21,
       path: "calendar",

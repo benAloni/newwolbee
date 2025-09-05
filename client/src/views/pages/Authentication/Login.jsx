@@ -7,6 +7,9 @@ import { yupResolver } from "@hookform/resolvers/yup/dist/yup.js";
 import { signInWithPopup, signInWithEmailAndPassword } from "firebase/auth";
 import { auth, googleAuthProvider } from "../../../firebase/firebaseConfig";
 import { FirebaseError } from "firebase/app";
+import { loginEmployeeByEmailAndPassword } from "../../../services/api/employees.js";
+
+
 
 const schema = yup.object().shape({
   email: yup.string().email("Please enter a valid email address").required("Email is required"),
@@ -22,15 +25,29 @@ const Login = () => {
     resolver: yupResolver(schema),
   });
 
+
+  
   const onSubmit = async (data) => {
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, data.email, data.password);
+      const { email, password } = data;
+  
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
       const tokenData = await user.getIdTokenResult();
+      console.log(userCredential);
+  
       if (tokenData.claims.role === "manager") {
         navigate("/manager-dashboard");
       } else if (tokenData.claims.role === "otherUser") {
         navigate("/hr-dashboard");
+      } else if (tokenData.claims.role === "firstTimeEmployee") {
+        navigate("/questionnaire");
+      } else if (tokenData.claims.role === "employee") {
+        const result = await loginEmployeeByEmailAndPassword(user, password);
+
+        if (result?.employeeId) {
+          navigate(`/employeeProfile/${result.employeeId}`);
+        }
       } else {
         navigate("/create-account");
       }
@@ -42,7 +59,9 @@ const Login = () => {
       }
     }
   };
+  
 
+  
   const signInWithGoogle = async () => {
     try {
       const result = await signInWithPopup(auth, googleAuthProvider);
@@ -123,6 +142,7 @@ const Login = () => {
                       </div>
                       <div className="col-auto">
                         <Link className="forgot-pass-link" to="/forgot-password">Forgot password?</Link>
+                        <Link className="forgot-pass-link" to="/employeeLogin">login</Link>
                       </div>
                     </div>
                     <div style={{ position: "relative", color: "black" }}>

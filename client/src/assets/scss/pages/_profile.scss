@@ -134,7 +134,7 @@
             background: $light;
             bottom: 0;
             content: "";
-            width: 2px;
+            width: 100px;
             @include position(absolute,8px,null,null,8px);
         }
         li {

@@ -64,7 +64,13 @@ export const managerSideBarData = [
         route: "/wallet",
         icon: "la la-dashcube",
       },
-     
+      {
+        menuValue: "admin",
+        hasSubRoute: false,
+        showSubRoute: false,
+        route: "/admin",
+        icon: "",
+      },
     ],
   },
 ];

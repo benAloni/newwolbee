@@ -287,7 +287,7 @@ export const ProjectDetails = ({ selectedEmployee }) => {
                   Latest Activities
                 </h3>
                 <hr />
-                <div className="experience-box">
+                <div >
                   <div style={{ marginLeft: "15px" }}>
                     { selectedEmployee?.latestActivity &&
                     selectedEmployee?.latestActivity.map((val, index) => {
